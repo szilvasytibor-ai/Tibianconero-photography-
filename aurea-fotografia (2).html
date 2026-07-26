@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tibianconero Photography — Portré &amp; Esküvő</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#f5ecdd;
+    --cream-deep:#eee1c9;
+    --white:#fffdf9;
+    --gold:#b08c53;
+    --gold-light:#d8bd8a;
+    --gold-dark:#8a6a3a;
+    --coffee:#3a2a1e;
+    --coffee-soft:#5d4633;
+    --sage:#a7b596;
+    --sage-deep:#8a9c78;
+    --max-w:1240px;
+    --ease:cubic-bezier(.16,.8,.28,1);
+  }
+
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+
+  html{scroll-behavior:smooth;}
+
+  body{
+    background:var(--cream);
+    color:var(--coffee);
+    font-family:'Jost',sans-serif;
+    font-weight:300;
+    line-height:1.6;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  ::selection{background:var(--gold);color:var(--white);}
+
+  a{color:inherit;text-decoration:none;}
+
+  img{display:block;max-width:100%;}
+
+  h1,h2,h3,.serif{
+    font-family:'Cormorant Garamond',serif;
+    font-weight:400;
+    color:var(--coffee);
+  }
+
+  .eyebrow{
+    font-family:'Jost',sans-serif;
+    font-size:.72rem;
+    letter-spacing:.32em;
+    text-transform:uppercase;
+    color:var(--gold-dark);
+    font-weight:500;
+  }
+
+  .wrap{
+    max-width:var(--max-w);
+    margin:0 auto;
+    padding:0 6vw;
+  }
+
+  :focus-visible{
+    outline:2px solid var(--gold-dark);
+    outline-offset:3px;
+  }
+
+  /* ---------- NAV ---------- */
+  header{
+    position:fixed;
+    top:0;left:0;right:0;
+    z-index:100;
+    padding:26px 0;
+    transition:background .5s var(--ease),padding .4s var(--ease),box-shadow .4s var(--ease);
+  }
+  header.scrolled{
+    background:rgba(245,236,221,.92);
+    backdrop-filter:blur(10px);
+    padding:16px 0;
+    box-shadow:0 1px 0 rgba(58,42,30,.08);
+  }
+  nav.wrap{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+  }
+  .logo{
+    font-family:'Cormorant Garamond',serif;
+    font-size:1.5rem;
+    letter-spacing:.12em;
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .logo em{font-style:italic;color:var(--gold-dark);}
+  .nav-links{
+    display:flex;
+    gap:2.6rem;
+    list-style:none;
+  }
+  .nav-links a{
+    font-size:.82rem;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    position:relative;
+    padding-bottom:4px;
+  }
+  .nav-links a::after{
+    content:"";
+    position:absolute;left:0;bottom:0;
+    width:0;height:1px;
+    background:var(--gold-dark);
+    transition:width .35s var(--ease);
+  }
+  .nav-links a:hover::after,
+  .nav-links a:focus-visible::after{width:100%;}
+
+  .burger{
+    display:none;
+    background:none;border:none;
+    width:32px;height:22px;
+    position:relative;
+    cursor:pointer;
+  }
+  .burger span{
+    position:absolute;left:0;right:0;height:1px;
+    background:var(--coffee);
+    transition:transform .3s var(--ease),opacity .3s var(--ease);
+  }
+  .burger span:nth-child(1){top:0;}
+  .burger span:nth-child(2){top:10px;}
+  .burger span:nth-child(3){top:20px;}
+  .burger.open span:nth-child(1){transform:translateY(10px) rotate(45deg);}
+  .burger.open span:nth-child(2){opacity:0;}
+  .burger.open span:nth-child(3){transform:translateY(-10px) rotate(-45deg);}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    padding-top:90px;
+    overflow:hidden;
+  }
+  .hero-bg-texture{
+    position:absolute;inset:0;
+    background:
+      radial-gradient(circle at 82% 18%, rgba(176,140,83,.16), transparent 45%),
+      radial-gradient(circle at 8% 85%, rgba(167,181,150,.18), transparent 40%);
+    pointer-events:none;
+  }
+  .hero .wrap{
+    position:relative;
+    display:grid;
+    grid-template-columns:1.1fr .9fr;
+    gap:4vw;
+    align-items:center;
+    width:100%;
+  }
+  .hero-eyebrow{margin-bottom:22px;opacity:0;animation:riseIn .9s var(--ease) .2s forwards;}
+  .hero h1{
+    font-size:clamp(2.8rem,6vw,5.2rem);
+    line-height:1.04;
+    letter-spacing:-.01em;
+    opacity:0;
+    animation:riseIn 1s var(--ease) .4s forwards;
+  }
+  .hero h1 em{
+    font-style:italic;
+    color:var(--gold-dark);
+    display:block;
+  }
+  .hero p.lead{
+    margin-top:26px;
+    max-width:38ch;
+    font-size:1.05rem;
+    color:var(--coffee-soft);
+    opacity:0;
+    animation:riseIn 1s var(--ease) .6s forwards;
+  }
+  .hero-cta{
+    margin-top:40px;
+    display:flex;
+    gap:20px;
+    align-items:center;
+    opacity:0;
+    animation:riseIn 1s var(--ease) .8s forwards;
+  }
+
+  @keyframes riseIn{
+    from{opacity:0;transform:translateY(22px);}
+    to{opacity:1;transform:translateY(0);}
+  }
+
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    padding:15px 34px;
+    background:var(--coffee);
+    color:var(--cream);
+    font-family:'Jost',sans-serif;
+    font-size:.8rem;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    border:1px solid var(--coffee);
+    transition:background .35s var(--ease),color .35s var(--ease),transform .35s var(--ease);
+  }
+  .btn:hover{background:transparent;color:var(--coffee);transform:translateY(-2px);}
+  .btn-ghost{
+    background:none;
+    color:var(--coffee);
+    border-bottom:1px solid var(--gold-dark);
+    padding:15px 4px;
+  }
+  .btn-ghost:hover{color:var(--gold-dark);}
+
+  .hero-art{
+    position:relative;
+    aspect-ratio:3/4;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .hero-art svg{width:100%;height:100%;opacity:0;animation:fadeSlow 1.4s var(--ease) .5s forwards;}
+  @keyframes fadeSlow{from{opacity:0;transform:scale(.96);}to{opacity:1;transform:scale(1);}}
+
+  .scroll-cue{
+    position:absolute;
+    bottom:34px;left:6vw;
+    display:flex;align-items:center;gap:12px;
+    font-size:.7rem;
+    letter-spacing:.2em;
+    text-transform:uppercase;
+    color:var(--coffee-soft);
+  }
+  .scroll-cue::before{
+    content:"";
+    width:1px;height:38px;
+    background:var(--gold-dark);
+    display:block;
+    animation:pulseLine 2.4s ease-in-out infinite;
+  }
+  @keyframes pulseLine{0%,100%{opacity:.3;}50%{opacity:1;}}
+
+  /* ---------- DIVIDER ---------- */
+  .divider{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:0;
+    margin:0 auto;
+  }
+  .divider svg{width:140px;height:36px;color:var(--gold-dark);}
+
+  section{padding:min(14vh,140px) 0;position:relative;}
+
+  .reveal{
+    opacity:0;
+    transform:translateY(28px);
+    transition:opacity .9s var(--ease),transform .9s var(--ease);
+  }
+  .reveal.is-visible{opacity:1;transform:translateY(0);}
+
+  /* ---------- ABOUT ---------- */
+  .about-grid{
+    display:grid;
+    grid-template-columns:.85fr 1.15fr;
+    gap:6vw;
+    align-items:start;
+  }
+  .about-grid blockquote{
+    font-family:'Cormorant Garamond',serif;
+    font-style:italic;
+    font-size:clamp(1.5rem,2.4vw,2.1rem);
+    line-height:1.4;
+    color:var(--coffee);
+    border-left:1px solid var(--gold);
+    padding-left:2rem;
+  }
+  .about-copy p{color:var(--coffee-soft);margin-bottom:1.2rem;max-width:56ch;}
+  .stat-row{
+    display:flex;
+    gap:3.2rem;
+    margin-top:2.6rem;
+    flex-wrap:wrap;
+  }
+  .stat-row .num{
+    font-family:'Cormorant Garamond',serif;
+    font-size:2.6rem;
+    color:var(--gold-dark);
+    line-height:1;
+  }
+  .stat-row .label{
+    font-size:.72rem;
+    letter-spacing:.12em;
+    text-transform:uppercase;
+    color:var(--coffee-soft);
+    margin-top:6px;
+    display:block;
+  }
+
+  /* ---------- SERVICES ---------- */
+  .services{background:var(--white);}
+  .section-head{
+    text-align:center;
+    max-width:640px;
+    margin:0 auto 4.5rem;
+  }
+  .section-head h2{font-size:clamp(2.1rem,3.6vw,3rem);margin-top:14px;}
+  .section-head p{color:var(--coffee-soft);margin-top:16px;}
+
+  .service-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:2px;
+    background:var(--cream-deep);
+  }
+  .service-card{
+    background:var(--white);
+    padding:4.2vw 3.4vw;
+    position:relative;
+    transition:background .5s var(--ease);
+  }
+  .service-card:hover{background:var(--cream);}
+  .service-num{
+    font-family:'Cormorant Garamond',serif;
+    font-style:italic;
+    color:var(--sage-deep);
+    font-size:1rem;
+    margin-bottom:1.4rem;
+    display:block;
+  }
+  .service-card h3{font-size:clamp(1.7rem,2.6vw,2.3rem);margin-bottom:1rem;}
+  .service-card p{color:var(--coffee-soft);max-width:42ch;margin-bottom:1.6rem;}
+  .service-icon{width:46px;height:46px;color:var(--gold-dark);margin-bottom:1.8rem;}
+  .service-link{
+    font-size:.78rem;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    border-bottom:1px solid var(--gold-dark);
+    padding-bottom:3px;
+  }
+
+  /* ---------- GALLERY ---------- */
+  .gallery-grid{
+    display:grid;
+    grid-template-columns:repeat(6,1fr);
+    grid-auto-rows:16vw;
+    gap:14px;
+  }
+  .g-item{
+    position:relative;
+    overflow:hidden;
+    border:1px solid var(--gold-light);
+    background:linear-gradient(150deg,var(--tone-a),var(--tone-b));
+  }
+  .g-item::before{
+    content:"";
+    position:absolute;inset:8px;
+    border:1px solid rgba(255,253,249,.55);
+    pointer-events:none;
+  }
+  .g-item .g-cap{
+    position:absolute;left:0;right:0;bottom:0;
+    padding:16px 18px;
+    background:linear-gradient(0deg,rgba(58,42,30,.55),transparent);
+    color:var(--white);
+    font-family:'Cormorant Garamond',serif;
+    font-style:italic;
+    font-size:1.05rem;
+    transform:translateY(100%);
+    transition:transform .45s var(--ease);
+  }
+  .g-item:hover .g-cap{transform:translateY(0);}
+  .g-item:hover{filter:saturate(1.08);}
+  .g1{grid-column:span 2;grid-row:span 2;--tone-a:#e7d5b0;--tone-b:#b08c53;}
+  .g2{grid-column:span 2;grid-row:span 1;--tone-a:#8a9c78;--tone-b:#c9d3ba;}
+  .g3{grid-column:span 2;grid-row:span 1;--tone-a:#5d4633;--tone-b:#a1795a;}
+  .g4{grid-column:span 2;grid-row:span 1;--tone-a:#d8bd8a;--tone-b:#f0e3c8;}
+  .g5{grid-column:span 3;grid-row:span 2;--tone-a:#3a2a1e;--tone-b:#8a6a3a;}
+  .g6{grid-column:span 1;grid-row:span 1;--tone-a:#a7b596;--tone-b:#5d6b4c;}
+
+  .gallery-more{
+    text-align:center;
+    margin-top:3.2rem;
+  }
+
+  /* ---------- TESTIMONIALS ---------- */
+  .testi{
+    background:var(--coffee);
+    color:var(--cream);
+  }
+  .testi .eyebrow{color:var(--gold-light);}
+  .testi h2{color:var(--cream);}
+  .testi-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:3.2vw;
+    margin-top:3.6rem;
+  }
+  .testi-card p{
+    font-family:'Cormorant Garamond',serif;
+    font-style:italic;
+    font-size:1.28rem;
+    line-height:1.5;
+    color:#f2e6cf;
+  }
+  .testi-card .who{
+    margin-top:1.4rem;
+    font-family:'Jost',sans-serif;
+    font-size:.76rem;
+    letter-spacing:.12em;
+    text-transform:uppercase;
+    color:var(--gold-light);
+  }
+
+  /* ---------- CONTACT ---------- */
+  .contact-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:6vw;
+  }
+  form{display:flex;flex-direction:column;gap:1.6rem;}
+  .field{position:relative;}
+  .field input,.field textarea{
+    width:100%;
+    background:transparent;
+    border:none;
+    border-bottom:1px solid var(--coffee-soft);
+    padding:12px 2px;
+    font-family:'Jost',sans-serif;
+    font-size:1rem;
+    color:var(--coffee);
+    transition:border-color .3s var(--ease);
+  }
+  .field textarea{resize:vertical;min-height:90px;}
+  .field input:focus,.field textarea:focus{
+    outline:none;
+    border-color:var(--gold-dark);
+  }
+  .field label{
+    position:absolute;left:2px;top:12px;
+    font-size:1rem;
+    color:var(--coffee-soft);
+    pointer-events:none;
+    transition:transform .25s var(--ease),font-size .25s var(--ease),color .25s var(--ease);
+  }
+  .field input:focus + label,
+  .field input:not(:placeholder-shown) + label,
+  .field textarea:focus + label,
+  .field textarea:not(:placeholder-shown) + label{
+    transform:translateY(-20px);
+    font-size:.7rem;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    color:var(--gold-dark);
+  }
+
+  .contact-info h3{font-size:1.9rem;margin-bottom:1.4rem;}
+  .contact-info p{color:var(--coffee-soft);margin-bottom:1.8rem;max-width:40ch;}
+  .info-line{display:flex;gap:14px;margin-bottom:1.1rem;font-size:.95rem;}
+  .info-line span.k{color:var(--gold-dark);min-width:80px;letter-spacing:.08em;font-size:.72rem;text-transform:uppercase;padding-top:3px;}
+
+  .social-row{
+    display:flex;
+    gap:16px;
+    margin-top:2.2rem;
+  }
+  .social-row a{
+    width:44px;height:44px;
+    border:1px solid var(--gold);
+    border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    transition:background .3s var(--ease),color .3s var(--ease),transform .3s var(--ease);
+  }
+  .social-row a:hover{background:var(--gold);color:var(--white);transform:translateY(-3px);}
+  .social-row svg{width:18px;height:18px;}
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    padding:3rem 0 2.4rem;
+    border-top:1px solid var(--cream-deep);
+  }
+  .foot-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:1rem;
+  }
+  .foot-row .logo{font-size:1.2rem;}
+  .foot-links{display:flex;gap:2rem;list-style:none;font-size:.78rem;letter-spacing:.06em;color:var(--coffee-soft);}
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width:920px){
+    .nav-links{
+      position:fixed;
+      top:0;right:0;
+      height:100vh;
+      width:min(78vw,320px);
+      background:var(--cream);
+      flex-direction:column;
+      justify-content:center;
+      align-items:flex-start;
+      padding:0 3rem;
+      gap:2.2rem;
+      transform:translateX(100%);
+      transition:transform .5s var(--ease);
+      box-shadow:-8px 0 30px rgba(58,42,30,.12);
+    }
+    .nav-links.open{transform:translateX(0);}
+    .burger{display:block;}
+    .hero .wrap{grid-template-columns:1fr;}
+    .hero-art{order:-1;aspect-ratio:16/10;max-width:340px;margin:0 auto 2rem;}
+    .about-grid,.contact-grid{grid-template-columns:1fr;gap:2.6rem;}
+    .about-grid blockquote{border-left:none;border-top:1px solid var(--gold);padding-left:0;padding-top:1.4rem;}
+    .service-grid{grid-template-columns:1fr;}
+    .testi-grid{grid-template-columns:1fr;gap:2.4rem;}
+    .gallery-grid{grid-template-columns:repeat(2,1fr);grid-auto-rows:38vw;}
+    .g1,.g5{grid-column:span 2;}
+    .g2,.g3,.g4,.g6{grid-column:span 1;}
+  }
+
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none !important;transition:none !important;}
+    .reveal{opacity:1;transform:none;}
+  }
+</style>
+</head>
+<body>
+
+<header id="siteHeader">
+  <nav class="wrap">
+    <a href="#top" class="logo"><em>T</em>ibianconero Photography</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#top">Főoldal</a></li>
+      <li><a href="#rolam">Rólam</a></li>
+      <li><a href="#szolgaltatasok">Szolgáltatások</a></li>
+      <li><a href="#galeria">Galéria</a></li>
+      <li><a href="#velemenyek">Vélemények</a></li>
+      <li><a href="#kapcsolat">Kapcsolat</a></li>
+    </ul>
+    <button class="burger" id="burger" aria-label="Menü megnyitása" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg-texture"></div>
+    <div class="wrap">
+      <div>
+        <p class="eyebrow hero-eyebrow">Portré &amp; Esküvő Fotográfus</p>
+        <h1>A fény,<em>ami emlékké válik.</em></h1>
+        <p class="lead">Nem beállított pózokat fotózok, hanem azt a pillanatot, amikor önmagad vagy — a nevetést a fátyol alatt, a kéz remegését a gyűrű előtt.</p>
+        <div class="hero-cta">
+          <a href="#kapcsolat" class="btn">Foglalj időpontot</a>
+          <a href="#galeria" class="btn-ghost">Nézd meg a galériát</a>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <svg viewBox="0 0 320 420" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="1" y="1" width="318" height="418" stroke="#b08c53" stroke-width="1"/>
+          <g stroke="#8a6a3a" stroke-width="1.1" fill="none">
+            <path d="M160 60 C 90 60, 60 120, 60 190 C 60 280, 120 340, 160 360 C 200 340, 260 280, 260 190 C 260 120, 230 60, 160 60 Z"/>
+            <path d="M160 90 C 110 95, 90 140, 90 190 C 90 255, 130 305, 160 325"/>
+            <path d="M160 90 C 210 95, 230 140, 230 190 C 230 255, 190 305, 160 325"/>
+            <circle cx="160" cy="205" r="34"/>
+            <circle cx="160" cy="205" r="16"/>
+            <line x1="145" y1="172" x2="175" y2="172"/>
+          </g>
+          <g stroke="#a7b596" stroke-width="1">
+            <path d="M60 190 q -22 8 -30 30" fill="none"/>
+            <path d="M260 190 q 22 8 30 30" fill="none"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+    <div class="scroll-cue">Görgess</div>
+  </section>
+
+  <div class="divider" aria-hidden="true">
+    <svg viewBox="0 0 140 36" fill="none" xmlns="http://www.w3.org/2000/svg" stroke="currentColor" stroke-width="1">
+      <line x1="0" y1="18" x2="55" y2="18"/>
+      <line x1="85" y1="18" x2="140" y2="18"/>
+      <circle cx="70" cy="18" r="9"/>
+      <circle cx="70" cy="18" r="3.2" fill="currentColor" stroke="none"/>
+    </svg>
+  </div>
+
+  <!-- ABOUT -->
+  <section id="rolam">
+    <div class="wrap about-grid reveal">
+      <blockquote>„A legszebb képek sosem a kamera mögött születnek, hanem abban a pillanatban, amikor mindenki elfelejti, hogy ott vagyok.”</blockquote>
+      <div class="about-copy">
+        <p class="eyebrow" style="margin-bottom:1rem;">Rólam — Szilvásy Tibor</p>
+        <p>Több mint 8 éve örökítem meg párok és családok legőszintébb pillanatait Magyarország-szerte. Nem rendezem meg az érzelmeket — hagyom, hogy megtörténjenek, és csak ott vagyok, hogy megörökítsem őket.</p>
+        <p>Minden esküvő és portré fotózás egyedi történet. Az én dolgom, hogy ezt a történetet visszaadjam neked úgy, ahogyan te emlékszel majd rá tíz év múlva is.</p>
+        <div class="stat-row">
+          <div><span class="num">8+</span><span class="label">Év tapasztalat</span></div>
+          <div><span class="num">150+</span><span class="label">Megörökített esküvő</span></div>
+          <div><span class="num">400+</span><span class="label">Portré fotózás</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="services" id="szolgaltatasok">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">Szolgáltatások</p>
+        <h2>Két műfaj, egy szemlélet</h2>
+        <p>Akár egy életre szóló ígéretet, akár önmagad egy csendes pillanatát szeretnéd megörökíteni — ugyanazzal a figyelemmel közelítek mindkettőhöz.</p>
+      </div>
+    </div>
+    <div class="service-grid">
+      <div class="service-card reveal">
+        <svg class="service-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="24" cy="24" r="21"/><circle cx="24" cy="24" r="9"/><line x1="24" y1="3" x2="24" y2="10"/><line x1="24" y1="38" x2="24" y2="45"/></svg>
+        <span class="service-num">01 — Portré</span>
+        <h3>Portré fotózás</h3>
+        <p>Egyéni, páros vagy családi fotózás természetes fényben — stúdióban vagy szabadtéren, a te tempódban.</p>
+        <a href="#kapcsolat" class="service-link">Időpontkérés</a>
+      </div>
+      <div class="service-card reveal">
+        <svg class="service-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M24 6 C14 6 8 16 8 24c0 12 10 18 16 24 6-6 16-12 16-24 0-8-6-18-16-18Z"/><circle cx="24" cy="22" r="6"/></svg>
+        <span class="service-num">02 — Esküvő</span>
+        <h3>Esküvő fotózás</h3>
+        <p>A készülődéstől az első tánc utolsó pillanatáig — dokumentarista szemlélettel, teljes napos jelenléttel.</p>
+        <a href="#kapcsolat" class="service-link">Időpontkérés</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider" aria-hidden="true">
+    <svg viewBox="0 0 140 36" fill="none" xmlns="http://www.w3.org/2000/svg" stroke="currentColor" stroke-width="1">
+      <line x1="0" y1="18" x2="55" y2="18"/>
+      <line x1="85" y1="18" x2="140" y2="18"/>
+      <circle cx="70" cy="18" r="9"/>
+      <circle cx="70" cy="18" r="3.2" fill="currentColor" stroke="none"/>
+    </svg>
+  </div>
+
+  <!-- GALLERY -->
+  <section id="galeria">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">Galéria</p>
+        <h2>Néhány megörökített pillanat</h2>
+        <p>A teljes portfólió és a legfrissebb munkák az Instagram oldalamon érhetők el.</p>
+      </div>
+      <div class="gallery-grid reveal">
+        <div class="g-item g1"><span class="g-cap">Esküvő — Balaton-felvidék</span></div>
+        <div class="g-item g2"><span class="g-cap">Portré — stúdió sorozat</span></div>
+        <div class="g-item g3"><span class="g-cap">Jegyesfotózás — Budapest</span></div>
+        <div class="g-item g4"><span class="g-cap">Családi portré</span></div>
+        <div class="g-item g5"><span class="g-cap">Esküvő — Kastélykert</span></div>
+        <div class="g-item g6"></div>
+      </div>
+      <div class="gallery-more reveal" style="display:flex;gap:2.4rem;justify-content:center;flex-wrap:wrap;">
+        <a href="https://www.instagram.com/tibianconero_portrait" target="_blank" rel="noopener" class="btn-ghost">Portré galéria — Instagram →</a>
+        <a href="https://www.instagram.com/szilvasy_wedding_photography" target="_blank" rel="noopener" class="btn-ghost">Esküvő galéria — Instagram →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="testi" id="velemenyek">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">Vélemények</p>
+        <h2>Amit a párok mondanak</h2>
+      </div>
+      <div class="testi-grid">
+        <div class="testi-card reveal">
+          <p>„Olyan képeket kaptunk, amiken tényleg mi vagyunk — nem beállított mosolyok, hanem a saját nevetésünk.”</p>
+          <div class="who">— Anna &amp; Bence, esküvő</div>
+        </div>
+        <div class="testi-card reveal">
+          <p>„Végre egy fotós, aki hagyta, hogy önmagam legyek a kamera előtt. A portrésorozat minden várakozást felülmúlt.”</p>
+          <div class="who">— Petra, portré fotózás</div>
+        </div>
+        <div class="testi-card reveal">
+          <p>„A figyelem a részletekre és a nyugodt jelenlét az egész napunkat könnyebbé tette. Csak ajánlani tudjuk.”</p>
+          <div class="who">— Réka &amp; Dávid, esküvő</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider" aria-hidden="true">
+    <svg viewBox="0 0 140 36" fill="none" xmlns="http://www.w3.org/2000/svg" stroke="currentColor" stroke-width="1">
+      <line x1="0" y1="18" x2="55" y2="18"/>
+      <line x1="85" y1="18" x2="140" y2="18"/>
+      <circle cx="70" cy="18" r="9"/>
+      <circle cx="70" cy="18" r="3.2" fill="currentColor" stroke="none"/>
+    </svg>
+  </div>
+
+  <!-- CONTACT -->
+  <section id="kapcsolat">
+    <div class="wrap contact-grid">
+      <div class="reveal">
+        <p class="eyebrow" style="margin-bottom:1rem;">Kapcsolat</p>
+        <h3 class="serif">Beszéljünk a napodról</h3>
+        <p>Írj néhány sort a tervezett fotózásról, és 48 órán belül válaszolok egy szabad időponttal.</p>
+
+        <div class="info-line"><span class="k">Fotós</span><span>Szilvásy Tibor</span></div>
+        <div class="info-line"><span class="k">E-mail</span><span>szilvsytibor@gmail.com</span></div>
+        <div class="info-line"><span class="k">Telefon</span><span>06 20 463 5317</span></div>
+
+        <div class="social-row">
+          <a href="https://www.instagram.com/tibianconero_portrait" target="_blank" rel="noopener" aria-label="Instagram - portré fotózás">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg>
+          </a>
+          <a href="https://www.instagram.com/szilvasy_wedding_photography" target="_blank" rel="noopener" aria-label="Instagram - esküvő fotózás">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M12 22s7-7.2 7-12.5A7 7 0 0 0 5 9.5C5 14.8 12 22 12 22Z"/><circle cx="12" cy="9.5" r="2.4" fill="currentColor" stroke="none"/></svg>
+          </a>
+          <a href="tel:+36204635317" aria-label="Hívás">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M6 4h3l2 5-2.5 2c1 2.5 3 4.5 5.5 5.5l2-2.5 5 2v3c0 1-1 2-2 2-8 0-15-7-15-15 0-1 1-2 2-2Z"/></svg>
+          </a>
+          <a href="mailto:szilvsytibor@gmail.com" aria-label="E-mail">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 6.5 8 6 8-6"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <form class="reveal" onsubmit="return false;">
+        <div class="field">
+          <input type="text" id="name" placeholder=" " required>
+          <label for="name">Teljes név</label>
+        </div>
+        <div class="field">
+          <input type="email" id="email" placeholder=" " required>
+          <label for="email">E-mail cím</label>
+        </div>
+        <div class="field">
+          <input type="text" id="event" placeholder=" ">
+          <label for="event">Esemény típusa (esküvő / portré)</label>
+        </div>
+        <div class="field">
+          <textarea id="message" rows="4" placeholder=" "></textarea>
+          <label for="message">Üzeneted</label>
+        </div>
+        <button type="submit" class="btn" style="align-self:flex-start;margin-top:.6rem;">Üzenet küldése</button>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap foot-row">
+    <a href="#top" class="logo"><em>T</em>ibianconero</a>
+    <ul class="foot-links">
+      <li><a href="#rolam">Rólam</a></li>
+      <li><a href="#szolgaltatasok">Szolgáltatások</a></li>
+      <li><a href="#galeria">Galéria</a></li>
+      <li><a href="#kapcsolat">Kapcsolat</a></li>
+    </ul>
+    <span style="font-size:.75rem;color:var(--coffee-soft);">© 2026 Tibianconero Photography — Szilvásy Tibor</span>
+  </div>
+</footer>
+
+<script>
+  // sticky header
+  const header = document.getElementById('siteHeader');
+  window.addEventListener('scroll', () => {
+    header.classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  // mobile menu
+  const burger = document.getElementById('burger');
+  const navLinks = document.getElementById('navLinks');
+  burger.addEventListener('click', () => {
+    const isOpen = navLinks.classList.toggle('open');
+    burger.classList.toggle('open', isOpen);
+    burger.setAttribute('aria-expanded', isOpen);
+  });
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    navLinks.classList.remove('open');
+    burger.classList.remove('open');
+    burger.setAttribute('aria-expanded', false);
+  }));
+
+  // scroll reveal
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('is-visible');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>
